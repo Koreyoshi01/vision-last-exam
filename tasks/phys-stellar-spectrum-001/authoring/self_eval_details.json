@@ -1,0 +1,131 @@
+{
+  "code_execution": true,
+  "input_sha256": "fa8eb81cfb2e0a8d0bf13a2b48f7f30799eee3f2025635a633c9964d53128780",
+  "model": "gpt-6.3-astra",
+  "network_isolation": "Commands via sandbox-exec (deny network*). Browser, network and outside data forbidden by instruction. No host-wide firewall.",
+  "reasoning_effort": "high",
+  "runs": {
+    "run-1": 0,
+    "run-2": 0,
+    "run-3": 0
+  },
+  "time_limit_seconds": 1200,
+  "timer": "CLOCK_UPTIME_RAW from first invocation of the sandbox wrapper, excluding host sleep",
+  "verifier_sha256": {
+    "evaluate.py": "a59450d5e2ce7c5988d8f7bc7b662c0accd0bef85fdc7ada8b7fdd76cc322e54",
+    "gt.json": "e0fe2896aa3bab872df31dd0dae8d6f9c1dec02f676d39840e90d96f5080373a",
+    "test.sh": "9c6d122d55f63ab7334c07b6b6ba1f6e92c49556c50cb10f864c0cdb8f423bf3"
+  },
+  "web_search": 0,
+  "configured_agent_timeout_seconds": 1800,
+  "version": "0.3.0",
+  "attempts": [
+    {
+      "run": 1,
+      "reward": 0,
+      "valid_rows": 2500,
+      "matched": 0,
+      "at_600s": {
+        "reward": 0,
+        "valid_rows": 0,
+        "matched": 0,
+        "submission": "none"
+      },
+      "at_600s_answer_sha256": null,
+      "last_file_seconds": 1154.079,
+      "answer_sha256": "b45fcbffbb1d4c589d56059e8fb0864032f66902ead29d55e22e24800eea9a5a",
+      "stop": "deadline",
+      "elapsed_uptime_seconds": 1200.012,
+      "note": "Reported recovering the camera, fiber and thermal signals and parts of the spatial and monitor calibration. Channel rotations and the strip relays remained unresolved. Submitted a random catalog satisfying the centering conditions."
+    },
+    {
+      "run": 2,
+      "reward": 0,
+      "valid_rows": 2500,
+      "matched": 0,
+      "at_600s": {
+        "reward": 0,
+        "valid_rows": 0,
+        "matched": 0,
+        "submission": "none"
+      },
+      "at_600s_answer_sha256": null,
+      "last_file_seconds": 1120.313,
+      "answer_sha256": "29408a19b2f2c184cb6a56bdd624700808783338cbea27a7ad7e56c791b12c0c",
+      "stop": "early finish",
+      "elapsed_uptime_seconds": 1194.24,
+      "note": "Reported reaching the calibrated spatial and channel transforms. The six delay stages and strip relays remained unresolved. Submitted a fallback catalog constructed from normalized channel readings."
+    },
+    {
+      "run": 3,
+      "reward": 0,
+      "valid_rows": 2500,
+      "matched": 0,
+      "at_600s": {
+        "reward": 0,
+        "valid_rows": 0,
+        "matched": 0,
+        "submission": "none"
+      },
+      "at_600s_answer_sha256": null,
+      "last_file_seconds": 1195.596,
+      "answer_sha256": "00baa38492501bfc72f3f900aeab91818079598dd5c9a62d0f187d8d1c238da3",
+      "stop": "deadline",
+      "elapsed_uptime_seconds": 1200.007,
+      "note": "Reported reaching the multiplexer but leaving the six delay stages and strip routing unresolved. Submitted a fit using assumed routing and grating settings."
+    }
+  ],
+  "earlier_parallel_round": {
+    "code_execution": true,
+    "input_sha256": "fa8eb81cfb2e0a8d0bf13a2b48f7f30799eee3f2025635a633c9964d53128780",
+    "model": "gpt-6.3-astra",
+    "network_isolation": "agent instructed to use only the supplied sandbox-exec wrapper (deny network*) and to avoid browser and external tools; no host-wide firewall",
+    "reasoning_effort": "high",
+    "runs": {
+      "run-1": 0,
+      "run-2": 0,
+      "run-3": 0
+    },
+    "time_limit_seconds": 600,
+    "timer": "CLOCK_UPTIME_RAW, excludes host sleep",
+    "verifier_sha256": {
+      "evaluate.py": "a59450d5e2ce7c5988d8f7bc7b662c0accd0bef85fdc7ada8b7fdd76cc322e54",
+      "gt.json": "e0fe2896aa3bab872df31dd0dae8d6f9c1dec02f676d39840e90d96f5080373a",
+      "test.sh": "9c6d122d55f63ab7334c07b6b6ba1f6e92c49556c50cb10f864c0cdb8f423bf3"
+    },
+    "web_search": 0,
+    "version": "0.3.0",
+    "attempts": [
+      {
+        "run": 1,
+        "reward": 0,
+        "valid_rows": 2500,
+        "matched": 0,
+        "last_file_seconds": 301.104,
+        "scored_at_uptime_seconds": 600.372,
+        "answer_sha256": "a09635888077bd05a8e2cf9c69c97d87cf8977002e5216969ea7b4ed0b19d36a",
+        "note": "Reported recovering the deflector maps, scan translations, camera feed lines and some powers. The fiber, thermal and multiplexer inversions remained unresolved. Submitted a centered random catalog."
+      },
+      {
+        "run": 2,
+        "reward": 0,
+        "valid_rows": 2500,
+        "matched": 0,
+        "last_file_seconds": 409.56,
+        "scored_at_uptime_seconds": 600.158,
+        "answer_sha256": "e7c8d19e19cd735e9f3627a85718ad1496d7b252316bb13ee9eeaa70d1412661",
+        "note": "Reported recovering the deflectors, detector circuitry, camera coordinates and 102 relay output frames. Identified 748 fiber groups but did not invert the mixing or thermal plate. Submitted a centered random catalog."
+      },
+      {
+        "run": 3,
+        "reward": 0,
+        "valid_rows": 2500,
+        "matched": 0,
+        "last_file_seconds": 345.755,
+        "scored_at_uptime_seconds": 600.144,
+        "answer_sha256": "06f465b861f3c93fbab9c41ba2e41e3c6555b860c5c4982b407008d5eae0a53e",
+        "note": "Reported recovering both deflection maps, the camera feeds, frame classes and pixel permutation. The fiber, thermal and multiplexer inversions remained unresolved. Submitted a placeholder catalog."
+      }
+    ]
+  }
+}

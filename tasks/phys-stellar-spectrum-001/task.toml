@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/phys-stellar-spectrum-001"
+version = "0.3.0"
+description = "Recover the missing source catalog and motion of a star projector from calibrated multiplexed slitless spectra."
+keywords = ["phys", "slitless-spectroscopy", "optical-tomography", "dynamic-imaging"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Original optical bench simulation"
+source_id = "moving-emission-line-projector-seven-epochs"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 38
+image_resolution = "737x253, 1005x552, 630x393, 67x1809, 2144x560, 1136x568"
+reward_rule = "Binary 1 only for the exact set of 2500 distinct eight-integer source programs, order independent."
+
+[agent]
+timeout_sec = 1800
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
