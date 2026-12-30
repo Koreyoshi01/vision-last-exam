@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/ind-braid-audit-001"
+version = "0.19.0"
+description = "Reconstruct a 32-tow braid and its tensioning controller from scrambled dual-face polarimetric scans. Recover the primary program behind 344 polarity modules using interferometric readout coupled to the same mirror trim bus."
+keywords = ["vle", "vision", "ind", "textile-inspection", "polarimetry", "occlusion", "braid", "state-tracking"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D04 Industrial Engineering"
+capability = "II. Hyper-Capacity"
+modality = "multi_image"
+source_platform = "Original controlled simulation"
+source_id = "bridge-braid-v19, authoring/generate.py"
+source_license = "CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 181
+image_resolution = "664x664, 1656x1656"
+reward_rule = "The six fibre routing maps, detector tables, complete mirror trim records, station ring, distributor offsets, every actuator and primary sign, the complete exit permutation and the 32-by-32 directed crossing matrix must match exactly. All 32 peak and runout estimates and all 27 mirror calibrations must also pass the stated per-tow and RMS tolerances."
+
+[agent]
+timeout_sec = 1500
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
