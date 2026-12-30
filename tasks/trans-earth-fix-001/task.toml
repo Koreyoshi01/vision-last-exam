@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/trans-earth-fix-001"
+version = "0.6.0"
+description = "Recover the inertial-to-geographic offset, disk-center coordinates and range using full-disk Earth imagery and a periodically folded dual-head star detector with unknown optical distortion."
+keywords = ["optical-navigation", "satellite-imaging", "spherical-registration", "trans"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D06 Transportation & Aerospace"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "NASA EPIC Team, Natural Earth and simulated star tracker"
+source_id = "DSCOVR-EPIC-natural-quarterly-202309-202506-ne50m-folded"
+source_license = "NASA-EPIC-Image-Use-Policy + Natural-Earth-Public-Domain + Original-Synthetic-CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 25
+image_resolution = "1080x1080"
+reward_rule = "Binary 1 iff every fix is within 0.45 degrees great-circle angle, 0.25 percent range error and 0.40 degrees circular phase error, inclusive."
+
+[agent]
+timeout_sec = 7200
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
