@@ -118,7 +118,7 @@ def calibrations(ports, labels):
     # Each oriented line closes. The sum of its differences must vanish.
     loops = []
     for k in range(24):
-        for j in range(14):
+        for j in range(COUNTS[k // 6]):
             row = np.zeros(513, int)
             for i in cycle(j, k):
                 a = ports[i]
@@ -128,13 +128,22 @@ def calibrations(ports, labels):
     return list(resolve(np.vstack((rows, loops))))
 
 
+COUNTS = (13, 14, 24, 5)
+
+
 def line(j, g):
-    h, v = j % 14, (j // 14) % 14
-    return (h, v, (h + v + 5 * (j // 196)) % 14)[g]
+    u = j % 172
+    x, y = u % 13, u // 13
+    return (
+        x,
+        y,
+        (u + (1 + u // 24) * (j // 172)) % 24,
+        (2 * x + y + 2 * (j // 172)) % 5,
+    )[g]
 
 
 def cycle(j, k):
-    return [t * 24 + k for t in range(344) if line(t, k // 8) == j]
+    return [t * 24 + k for t in range(344) if line(t, k // 6) == j]
 
 
 def order(channels, delays):

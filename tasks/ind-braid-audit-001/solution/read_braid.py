@@ -382,13 +382,10 @@ def ledger(planes):
     return {"exit": [lanes.index(i) + 1 for i in range(32)], "over": over}
 
 
-def reconstruct(
-    views, diagnostics, tap_maps, audit=None, peak_checks=None, drive_checks=None
-):
+def reconstruct(views, diagnostics, tap_maps, audit=None, drive_checks=None):
     from digital import model, nominal
     from metrology import measure, slot_table
     from piston import match
-    from ridge import normal, runout
 
     sections = []
     planes = chain(views, sections)
@@ -446,12 +443,9 @@ def reconstruct(
         drive_checks.update(
             tension=tension, observed=observed, gram=gram, sections=sections
         )
-    from trim import panel_record, solve
+    from trim import solve
 
     matrices = []
-    panels = []
-    equations = []
-    rates = []
     for index, side, start in sections:
         view = views[index]
         flipped = register(view)[1] != side
@@ -462,27 +456,12 @@ def reconstruct(
         pred, mask, deriv, code = model(
             view, z, source, side, flipped, register, decode, calibration, basis
         )
-        inverse, field = match(
-            raw, initial, pred, mask, view, guides, taps=tap_maps[index]
-        )
-        rates.append(runout(field, pred, code, mask, phase, start, flipped))
-        equations.append(normal(field, pred, deriv, code, mask, sigma=1.35))
+        inverse, _ = match(raw, initial, pred, mask, view, guides, taps=tap_maps[index])
         if flipped:
             inverse = np.roll(inverse[::-1, ::-1], (1, 1), axis=(0, 1))
         forward = np.rad2deg(np.angle(inverse.conj().astype(np.complex128))) % 360
         matrices.append(forward.tolist())
-        panels.append(panel_record(tap_maps[index], flipped))
-    # Over-relax the update to compensate for the transfer fit having
-    # already moved the observed field toward the approximate source.
-    if peak_checks is not None:
-        peak_checks.extend((peak.copy(), equations))
-    gram, rhs = (np.sum(t, axis=0) for t in zip(*equations))
-    answer["peak_deg"] = np.rad2deg(peak + 1.45 * np.linalg.solve(gram, rhs)).tolist()
-    power, delta = np.sum(rates, axis=0)
-    answer["runout_deg"] = (np.rad2deg(phase + 1.3 * delta / power) % 360).tolist()
-    if drive_checks is not None:
-        drive_checks.update(initial_phase=phase, rates=rates)
-    answer.update(panel=panels, **solve(matrices))
+    answer["trim"] = solve(matrices)["trim"]
     return answer, selected, amplitudes
 
 
@@ -491,11 +470,11 @@ if __name__ == "__main__":
     views = assemble([root / f"scan_{i:02d}.jpg" for i in range(1, 163)])
     from bundles import unbundle
 
-    views, relay = unbundle(views)
+    views, _ = unbundle(views)
     diagnostics = []
     from wiring import correct, recover
 
     images = [restore(correct(v), guides, diagnostics) for v in views]
     answer, _, _ = reconstruct(images, diagnostics, list(map(recover, views)))
-    answer["relay"] = relay
-    Path(sys.argv[2]).write_text(json.dumps(answer) + "\n")
+    bus = {k: answer[k] for k in ("ring", "indexing", "actuators", "trim")}
+    Path(sys.argv[2]).write_text(json.dumps(bus) + "\n")

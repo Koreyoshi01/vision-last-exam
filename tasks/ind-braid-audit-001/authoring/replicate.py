@@ -61,40 +61,8 @@ def experiment(folder):
     subprocess.run(["bash", ROOT / "solution/solve.sh"], env=env, check=True)
     result = job / "answer.json"
     y = json.loads(result.read_text())
-    print(
-        "exact ring",
-        y["ring"] == target["ring"],
-        "command errors",
-        sum(
-            a != b
-            for a, b in zip(
-                "".join(y["actuators"]), "".join(target["actuators"]), strict=True
-            )
-        ),
-    )
-    print("indexing errors", np.sum(np.array(y["indexing"]) != target["indexing"]))
-    count = int(np.sum(np.array(y["over"]) != target["over"]))
-    print(
-        "directed crossing count errors",
-        count,
-        "exact exits",
-        y["exit"] == target["exit"],
-    )
-    for key in ("runout_deg", "piston_deg"):
-        e = abs((np.array(y[key]) - target[key] + 180) % 360 - 180)
-        if e.ndim == 3:
-            e = np.where(e.mean((1, 2), keepdims=True) > 90, 180 - e, e)
-            print("worst section RMS", np.sqrt(np.mean(e**2, (1, 2))).max())
-        print(key, "max", e.max(), "RMS", np.sqrt(np.mean(e**2)))
-    peak = np.array(y["peak_deg"]) - values
-    print(
-        "replicate",
-        REPEAT,
-        "peak maximum",
-        abs(peak).max(),
-        "RMS",
-        np.mean(peak**2) ** 0.5,
-    )
+    target = {"primary": target["primary"]}
+    assert y == target
     truth = folder / "original_settings.json"
     truth.write_text(json.dumps(target))
     subprocess.run(

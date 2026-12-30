@@ -34,6 +34,8 @@ def compensators(record):
         np.array([list(row) for grid in record["trim"] for row in grid]).ravel() == "+"
     )
     shunt = np.resize(trim, (5, 8396)).sum(axis=0)
+    cable = active[:, ring].ravel()
+    shunt += sum(np.roll(cable, d)[np.arange(8396) % 5504] for d in (0, 32, 96))
     return taps, shunt
 
 
@@ -106,8 +108,8 @@ def main(root):
     frames = np.array([read_detector(root / f"scan_{i:02d}.png") for i in range(1, 11)])
     bus = json.loads(Path(sys.argv[2]).read_text())
     words = solve(views, frames, relay_map(root / "relay.png"), bus)
-    bus["primary"] = decode_words(words, bus)
-    (root / "answer.json").write_text(json.dumps(bus) + "\n")
+    answer = {"primary": decode_words(words, bus)}
+    (root / "answer.json").write_text(json.dumps(answer) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

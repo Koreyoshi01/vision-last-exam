@@ -1,35 +1,21 @@
-# Frontier model self-evaluation
+# Frontier self-evaluation
 
-GPT-6.3 Astra High passed **0/3** independent attempts with local code execution. Network access and external data were prohibited by instruction (web_search = 0), without OS-level network isolation. Each solver used the public instruction and workspace in a fresh context. No scoring feedback was given during the attempt. These are three observations on one fixed instance. Each submitted file was scored again with the included verifier.
+GPT-6.3 Astra High passed **0/3** fresh blind attempts on version 0.20.0. Each run used an independent context, the public instruction and a fresh workspace copy. Local Python and compiled code were allowed. Network access, web search, external data, other runs and scoring feedback were prohibited by instruction (`web_search = 0`). The local host had no OS-level network isolation. Each run had 1,500 seconds of host uptime, excluding system sleep. A separate process kept the last observed answer within budget. The included verifier scored these files and the scores were replayed. These are three observations on one instance outside Harbor.
 
-The first valid answer recovered 5,498/5,504 actuator signs and 2,758/5,504 primary signs. The other two got all discrete fields right but met the per-tow peak limit on only 5/32 and 4/32 tows. Both also failed the peak RMS requirement. Trials used 1,500 seconds of host uptime. A prior sleep-interrupted batch was excluded in full.
+The input digest is `8ee507dde30509a344e911921a96bf8601ec460bfa752b8669f36c79c6ea9a8e`. Hash the instruction first and then the workspace files by ascending filename. For each file feed the relative UTF-8 name, one zero byte and the raw 32-byte SHA-256 digest into a running SHA-256. Names begin with `workspace/` except `instruction.md`. See [the machine-readable results](self_eval_details.json).
 
-## Correct entries by field
-
-| Field | Trial 1 | Trial 2 | Trial 3 |
-| --- | ---: | ---: | ---: |
-| Effective signs | 5,498/5,504 | 5,504/5,504 | 5,504/5,504 |
-| Primary signs | 2,758/5,504 | 5,504/5,504 | 5,504/5,504 |
-| Tows passing peak maximum | 32/32 | 5/32 | 4/32 |
-| Tows passing runout maximum | 32/32 | 31/32 | 32/32 |
-| Mirror sections passing all local tests | 27/27 | 27/27 | 27/27 |
-
-Every trial got all other discrete entries correct. These include all 32 ring entries, 172 index offsets, 32 exits, 1,024 ordered crossing counts, 27 sweep entries, 48 row addresses, 32 column addresses, 27 origin pairs, 41,472 trim signs, 79,488 panel entries and 17,337 relay entries. The overall mirror RMS limit was met in each trial.
-
-| Run | Seconds | Peak max / RMS (°) | Runout max / RMS (°) | Mirror max / RMS (°) |
+| Run | Last file (s) | Correct signs | Exact courses | Reward |
 | --- | ---: | ---: | ---: | ---: |
-| 1 | 1323.938 | 0.03511 / 0.01211 | 1.50126 / 0.54544 | 0.23356 / 0.06596 |
-| 2 | 1492.264 | 0.10359 / 0.06373 | 2.13013 / 0.85770 | 0.24223 / 0.05844 |
-| 3 | 1428.304 | 0.09600 / 0.06350 | 1.52919 / 0.71660 | 0.22246 / 0.06539 |
+| 1 | 1456.2 | 2,783/5,504 | 0/172 | 0 |
+| 2 | 1459.0 | 2,808/5,504 | 0/172 | 0 |
+| 3 | 1406.7 | 2,721/5,504 | 0/172 | 0 |
 
-[Error positions](self_eval_details.json) use one-based course and entry numbers. Each sign field maps affected courses to all mismatched entry IDs. Each continuous field lists the full absolute error in degrees for every entry failing its individual limit. Table values are rounded for display. Trial 1 reused its effective signs as the primary record. Trials 2 and 3 solved the reversing switches but missed the peak tolerances. Trial 2 also failed both runout limits.
+The single scored object is the complete primary program. Sign and course counts are diagnostic only. The JSON record reports the number of correct signs in each course in order 0 through 171. A missing or invalid record earns no credited signs. A guessed binary sign has a 50% chance of agreement under a uniform independent prior.
 
-The host clock excluded sleep. Approximately 2,504 wall seconds included 1,500 running seconds per attempt. All three answers were observed before the running-time cutoff. A previous batch was interrupted by host sleep and discarded in its entirety. It contributes no failures here. The prior six-guide version without the reversing diagnostic was solved in two of three attempts.
+## What happened
 
-An identity-wiring prior with constant positive signs and zero-valued measurement arrays scored 0. The workspace has no non-image auxiliary data, so the same result applies to the no-media prior. The reference solver also passed a replication with different controller settings. The fit was informed by the released specimen. See [development history](README.md) for details.
+1. The solver reported assembling all 27 sections and tracking the tow paths across both faces. The distributor and switch inversion remained incomplete. It substituted positive switch signs and returned its estimated effective commands.
+2. The solver reported recovering the tow paths and fitting the detector phases. Its approximate calibration and switch estimates agreed on only 5,446 of 8,396 inferred optical readings by its own diagnostic. The resulting primary program had errors across the cycle.
+3. The solver reported tracking the weave, fitting aperture phases and recovering mirror wiring. Its diagnostic retained 31 inconsistent readings. It did not resolve the switch words and submitted its effective-command estimate as the primary program.
 
-## Public input fingerprint
-
-SHA-256 over the instruction and sorted workspace filenames, with each path followed by a zero byte and its raw 32-byte SHA-256 file digest. The instruction is first, with name `instruction.md`. The media names start with `workspace/`.
-
-`e9c54ab1266f3f7aafdc37b01a57ec29d0cd8e1ffac1d344acf8c02a909fa48a`
+The image-only reference scores 1, including on an alternate specimen generated with changed actuator settings. Constant programs score 0. The finite [optical check](POLARITY.md) and the noisy textile reconstruction are evaluated separately in the [author notes](README.md).

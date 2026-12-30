@@ -30,7 +30,8 @@ from trim import Response
 def score(obj):
     with TemporaryDirectory() as folder:
         if obj is not None:
-            (Path(folder) / "answer.json").write_text(json.dumps(obj))
+            data = obj if isinstance(obj, bytes) else json.dumps(obj).encode("utf-8")
+            (Path(folder) / "answer.json").write_bytes(data)
         env = dict(
             os.environ,
             VLE_WORKSPACE_DIR=folder,
@@ -179,101 +180,62 @@ def certify_trim(d):
 
 
 def probes(record):
-    from copy import deepcopy
+    """Exercise the actual offline verifier on good, wrong and malformed records."""
+    rows = record["primary"]
+    target = {"primary": rows}
+    raw = json.dumps(target).encode("utf-8")
+    count = 0
 
-    assert score(None) == 0
-    assert score(record) == 1
-    for key in (
-        "row_bus",
-        "col_bus",
-        "sweep",
-        "origins",
-        "trim",
-        "panel",
-        "relay",
-        "actuators",
-        "primary",
-        "indexing",
-        "ring",
-        "exit",
-        "over",
+    def check(obj, expected=0):
+        nonlocal count
+        assert score(obj) == expected, f"Verifier probe {count + 1}"
+        count += 1
+
+    check(target, 1)
+    check(raw.ljust(65_536), 1)
+    check(raw.ljust(65_537))
+    check(None)
+    for invalid in (
+        b"",
+        b"{",
+        b"null",
+        b"\xff",
+        b"\xef\xbb\xbf" + raw,
+        raw + raw,
+        raw[:-1] + b"," + raw[1:],  # Duplicate valid key.
+        raw[:-1] + b', "primary ": []}',
+        b'{"primary": [NaN]}',
+        b'{"primary": [Infinity]}',
+        b'{"primary": [' + b"9" * 8192 + b"]}",
+        {},
+        rows,
+        {"actuators": rows},
+        {"primary": rows, "ring": []},
+        {"primary": None},
+        {"primary": "".join(rows)},
+        {"primary": rows[:171]},
+        {"primary": rows + [rows[0]]},
     ):
-        a = deepcopy(record)
-        x = a[key]
-        if key in ("trim", "panel"):
-            z = x[1][1]
-            value = (
-                ("+" if z[1] == "-" else "-")
-                if key == "trim"
-                else str((int(z[1]) + 1) % 6)
-            )
-            x[1][1] = z[:1] + value + z[2:]
-        elif key == "relay":
-            x[1][6][6] ^= 1
-        elif key in ("actuators", "primary"):
-            x[0] = ("+" if x[0][0] == "-" else "-") + x[0][1:]
-        elif key == "origins":
-            x[2][0] = (x[2][0] + 1) % 48
-        elif key == "over":
-            x[0][1] += 1
-        elif key == "indexing":
-            x[1] = (x[1] + 1) % 32
-        else:
-            x[2], x[3] = x[3], x[2]
-        assert score(a) == 0, key
-        x.pop()
-        assert score(a) == 0, key
-    for key, limit, rms in (("peak_deg", 0.045, 0.017), ("runout_deg", 2, 0.75)):
-        for n, bound in ((1, limit), (32, rms)):
-            for h, expected in [(0.0, 1), (0.00001, 0)]:
-                p = np.array(record[key])
-                p[:n] += bound + h
-                if key == "runout_deg":
-                    p %= 360
-                assert score(dict(record, **{key: p.tolist()})) == expected
-    for n, delta, expected in [
-        (1, 180, 0),
-        (1536, 180, 1),
-        (1, 0.40, 1),
-        (1, 0.40001, 0),
-        (1536, 0.11, 1),
-        (1536, 0.11001, 0),
-        (41472, 0.095, 1),
-        (41472, 0.09501, 0),
-    ]:
-        p = np.array(record["piston_deg"])
-        p.ravel()[:n] += delta
-        assert score(dict(record, piston_deg=(p % 360).tolist())) == expected
-    for level in range(6):
-        bad = deepcopy(record)
-        row = bad["relay"][level][7]
-        row[4], row[5] = row[5], row[4]
-        assert score(bad) == 0
-        row[5] = row[4]
-        assert score(bad) == 0
-    zero = {
-        "ring": list(range(1, 33)),
-        "indexing": [0] * 172,
-        "actuators": ["+" * 32] * 172,
-        "primary": ["+" * 32] * 172,
-        "exit": list(range(1, 33)),
-        "over": [[0] * 32] * 32,
-        "peak_deg": [0] * 32,
-        "runout_deg": [0] * 32,
-        "piston_deg": np.zeros((27, 48, 32)).tolist(),
-        "sweep": list(range(27)),
-        "row_bus": list(range(48)),
-        "col_bus": list(range(32)),
-        "origins": [[0, 0]] * 27,
-        "trim": [["+" * 32] * 48] * 27,
-        "relay": [
-            (8 * np.arange(h * w)).reshape(h, w).tolist()
-            for h, w in ((46, 64), (45, 63)) * 3
-        ],
-        "panel": [["0" * 64] * 46] * 27,
-    }
-    assert score(zero) == 0
-    print("57 verifier probes passed, including all-clear metadata-only guess")
+        check(invalid)
+    for row in ("+" * 31, "-" * 33, "−" * 32, "+" * 31 + "\n", "0" * 32, 0, True, None):
+        check({"primary": [row, *rows[1:]]})
+    for course, entry in ((0, 0), (0, 31), (85, 15), (171, 0), (171, 31)):
+        wrong = rows.copy()
+        row = rows[course]
+        opposite = "-" if row[entry] == "+" else "+"
+        wrong[course] = row[:entry] + opposite + row[entry + 1 :]
+        check({"primary": wrong})
+    for wrong in (
+        rows[::-1],
+        [row[::-1] for row in rows],
+        ["+" * 32] * 172,
+        ["-" * 32] * 172,
+    ):
+        check({"primary": wrong})
+    print(
+        count,
+        "verifier probes passed, including constant programs and single-sign errors",
+    )
 
 
 def main():
@@ -313,14 +275,15 @@ def main():
     from reader import generate as optical
 
     optical.record(d)
-    assert d == json.loads((ROOT / "tests" / "gt.json").read_text())
+    target = {"primary": d["primary"]}
+    assert target == json.loads((ROOT / "tests" / "gt.json").read_text())
     print(
         "independent settings and record agree, total directed pair contacts",
         np.sum(d["over"]),
     )
     prove(drive, schedule)
     certify_trim(d)
-    probes(d)
+    probes(target)
 
 
 if __name__ == "__main__":

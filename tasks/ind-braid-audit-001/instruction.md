@@ -1,15 +1,16 @@
-# Recovering both stages of a braid controller from polarimetric and interferometric scans
+# Recover the primary program of a braid tension controller
 
-A repeating tension controller has lost its ring wiring map, the indexing schedule of its rotary distributor and the signed actuator commands for one complete manufacturing cycle. Recover those records and the primary program upstream of the reversing switches. Reconstruct the directed crossover history of a single flat braid made of 32 tows. For every incoming tow, also measure the signed peak retardation of its wrap and the initial phase of its lateral optical runout. Recover the inspection head's segmented phase map at every exposure, its complete trim drive, detector wiring and all six fibre guide maps so the optical relay can be recalibrated. The audit must distinguish all three levels at a stacked junction, even if the tows eventually return to their entry slots.
+A loom made a flat braid from 32 tows. Recover the controller's primary program **U**, the signed instructions sent to the reversing switches during one 172-course cycle. The braid records the effect of the commands **after** switching. A second instrument measures the reversing switches through the same controller's compensation signals. Combine these observations to recover the original program. Only U is graded.
+
+Number the tows 1 through 32 from left to right at the entrance in front view, with feed pointing down. Each tow keeps its entry identity even when it changes slots. The course index k runs from 0 at the entrance to 171 at the exit.
 
 The 162 photographs `/workspace/scan_01.jpg` through `/workspace/scan_162.jpg` (minimum two digits) are shuffled local fields from a controlled optical inspection simulation. No photograph shows the full width. Use the following fixture conventions.
 
 * The braid is inspected on both faces in 27 overlapping sections. For each section the head scans two rows of three overlapping square fields at a common magnification while the cloth and light stay fixed. The six fields share the same face. Their positions can vary and the camera can rotate by any multiple of 90 degrees between fields. Dark field stops and retaining tabs obscure some of the overlap. Every junction is observable across the fields.
-* Feed runs from the **gold entrance clamp** toward the **silver exit clamp**. With feed pointing down, a front view has the blue guide on the left and the copper guide on the right. In a rear view the guides exchange sides. A rear view reverses horizontal position **and** which strand is nearest the camera. Use the front convention for the braid record and the actual scanned face for the optical hardware.
+* Feed runs from the **gold entrance clamp** toward the **silver exit clamp**. With feed pointing down, a front view has the blue guide on the left and the copper guide on the right. In a rear view the guides exchange sides. A rear view reverses horizontal position **and** which strand is nearest the camera. Use the front convention for entry identities and the actual scanned face for the optical hardware.
 * Each section covers 16 courses. Each opposed pair of round guide holes marks the nominal center of one course. The textile can bow sideways and ripple between the rigid guides under different tensions from section to section. The pitch and crossing heights inside the braid vary locally. The 32 slots denote positions in left-to-right order, with every slot occupied at course boundaries. The narrow ends of each section may be shaded by the aperture.
 * Each course partitions the 32 slots into contiguous groups of size one, two or three. A lone tow stays put. The tows in each larger group reverse slot order at a single projected junction. In a group of three, the middle tow continues in its slot while the two outer tows trade places. All three pass through the same junction. There are no other crossings, joins or splits.
 * At each junction there is a strict local stack order independent of the slot order. The top tow runs across the center on the front and the bottom tow runs across the center on the rear. The surface wrap of the exposed tow determines the local polarization.
-* Count **every pair** at each junction once, crediting the tow nearer the front with passing over the other. For example, if A is above B and B above C, credit A over B, A over C and B over C, even though A and C are separated by B. Ignore the guides and clamps.
 * Both faces cover the same 172 distinct courses. On the front, 13 sections form a chain with adjacent sections overlapping by exactly three complete courses. On the rear, 14 sections form a chain with adjacent sections overlapping by exactly four. Count each physical course once across all sections and faces.
 
 ## Optical setup
@@ -41,9 +42,9 @@ The summed output passes through a rotary distributor downstream of the four pat
 T[k,R[j]] = S[k,R[(j+q[k]) mod 32]].
 ```
 
-The distributor affects only the transfer from the summed output to the coating. The delayed paths always take their inputs from the original actuator commands in the fixed station frame. All views of a course share its setting.
+The distributor affects only the transfer from the summed output to the coating. The delayed paths always take their inputs from the effective actuator commands C in the fixed station frame. All views of a course share its setting.
 
-The coating is sensitive to a residual tension oscillation on either side of each junction. This is an idealized linear response in the polarization **angle**. With t the nominal fraction of the course, set u = min(60t,60−60t). For 4 ≤ u ≤ 22 define f(t) = sin(2π(u−4)/9) before the midpoint and its negative after the midpoint. Elsewhere f(t) = 0. For tow i in course k **add 0.16° × T[k,i] × f(t)** to its nominal front angle P, independently of the transverse position on the tow. The rear mirrors this term along with the rest of P. Apply corrections before occlusion and the optical rotator. The command changes neither the centerline nor the slot motion. The requested signed peaks B refer only to the transverse profile.
+The coating is sensitive to a residual tension oscillation on either side of each junction. This is an idealized linear response in the polarization **angle**. With t the nominal fraction of the course, set u = min(60t,60−60t). For 4 ≤ u ≤ 22 define f(t) = sin(2π(u−4)/9) before the midpoint and its negative after the midpoint. Elsewhere f(t) = 0. For tow i in course k **add 0.16° × T[k,i] × f(t)** to its nominal front angle P, independently of the transverse position on the tow. The rear mirrors this term along with the rest of P. Apply corrections before occlusion and the optical rotator. The command changes neither the centerline nor the slot motion. The signed peaks B refer only to the transverse profile.
 
 ### Runout and geometric calibration
 
@@ -53,6 +54,8 @@ The coating is sensitive to a residual tension oscillation on either side of eac
 * In an isolated tow interior, the pre-rotator analyzer amplitude equals 68 times an illumination factor. Its spatial form is 0.95 + 0.13 cos(π(4u + 2v) + E) + 0.07 sin(5πv + C), with u in the scanned face and v evaluated after height correction. C and E are unknown angles per section. In an overlap, the nearer tow covers the farther one according to the edge coverage above. The reference strips have amplitude 73. A section-wide exposure factor between 0.9 and 1.05 multiplies the intermediate RGB values. Additive texture in their common brightness cancels out of the color differences.
 
 ### Coherent relay
+
+The symbols U and W in this subsection denote optical fields only. Use frequency row and column zero for the DC component, with the forward DFT using the negative exponential convention.
 
 * The guides and clamps are imaged in ordinary color in the intermediate image, bypassing the rotator. Their nominal RGB ratios are blue 49/137/201, copper 191/104/45, gold 1.215/0.9984/0.42 and silver 0.9/0.96/1. The blue guide is brighter than copper. The hole bores and rims are approximately neutral. The unused space outside the fixture is unpolarized.
 * The instrument encodes the intermediate color differences as a coherent field Z = (2R − G − B + i√3(G − B))/3. In the Fourier plane a mirror array changes phase without affecting magnitude. It has unknown piston angles repeating every 48 **frequency rows** and 32 **frequency columns**. The angles are constant across the six fields of one section but change from section to section. In array coordinates with periodic boundaries the output is U = inverse-DFT(H × DFT(Z)), using ordinary two-dimensional discrete Fourier transforms, pointwise multiplication and |H| = 1. The relay acts on the entire section before any field cropping or rotation.
@@ -79,7 +82,7 @@ The fixed signal harness maps physical Fourier rows r and columns c independentl
 60 L[e,r,c] + b[r,c] + 0.52 D[e,A[r]+u[e],B[c]+v[e]]   modulo 360.
 ```
 
-L is an unknown coarse setting from 0 through 5 at every mirror and write. Each mirror has its own unknown static offset b in [0,60) degrees. The fine response is additive in phase. Only the fine commands, bus mappings, origins, write schedule and total piston angles are required from this stage.
+L is an unknown coarse setting from 0 through 5 at every mirror and write. Each mirror has its own unknown static offset b in [0,60) degrees. The fine response is additive in phase. The fine commands X also affect the polarity diagnostic described below.
 
 This diagnostic cycle met the following qualification conditions on the ideal fine responses. At each physical mirror the span of its fine contribution is less than 30 degrees over the cycle. With each mirror's 27-write mean fine contribution removed, the following hold, using cosine similarity (normalized dot product) and cyclic adjacency.
 
@@ -104,7 +107,7 @@ The camera combines red, green and blue at their respective final addresses with
 
 ## Polarity diagnostic
 
-The effective actuator command C is the product of two signs. At course k and entry identity a, the original program U[k,a] is routed through a reversing switch W[k,a] so C[k,a] = U[k,a] W[k,a]. A switch may change independently every course. The textile responds only to C. Recover U as well as C. The 19 PNG images in /workspace record a **separate** optical diagnostic of W, with compensation from the tension and mirror controllers above. All diagnostic indices start at zero unless stated otherwise. The braid and its optical hardware do not scramble these PNGs.
+The effective actuator command C is the product of two signs. At course k and entry identity a, the original program U[k,a] is routed through a reversing switch W[k,a] so C[k,a] = U[k,a] W[k,a]. A switch may change independently every course. The textile responds only to C. Only U is graded. The 19 PNG images in /workspace record a **separate** optical diagnostic of W, with compensation from the tension and mirror controllers above. All diagnostic indices start at zero unless stated otherwise. The braid and its optical hardware do not scramble these PNGs.
 
 ### Probe of the reversing switches
 
@@ -123,15 +126,16 @@ The fiber survey `/workspace/relay.png` gives Y. The dial for row t and input p 
 
 ### Differential exposures
 
-Define three labels of module j from h = j mod 14, v = floor(j/14) mod 14 and z = floor(j/196).
+Define four labels of module j. Set h = floor(j/172), u = j mod 172, x = u mod 13 and y = floor(u/13).
 
 ```
-L₀(j) = h
-L₁(j) = v
-L₂(j) = (h+v+5z) mod 14.
+L₀(j) = x
+L₁(j) = y
+L₂(j) = (u + h(1 + floor(u/24))) mod 24
+L₃(j) = (2x + y + 2h) mod 5.
 ```
 
-For launch mode l use g = floor(l/8). Let N(j,l) be the next module in the increasing list of **all** j from 0 to 343 with the same value of L_g, returning to the first after the last. A pair of equal-amplitude probe arms measures the difference A in cycles, with a fixed intensity bias as specified below. The final 140 acquisitions route the arms through two comparisons in succession, resetting the mode but retaining the accumulated phase, with the indicated additional delay.
+For launch mode l use g = floor(l/6). Let N(j,l) be the next module in the increasing list of **all** j from 0 to 343 with the same value of L_g, returning to the first after the last. A pair of equal-amplitude probe arms measures the difference A in cycles, with a fixed intensity bias as specified below. The final 140 acquisitions route the arms through two comparisons in succession, resetting the mode but retaining the accumulated phase, with the indicated additional delay.
 
 ```
 A[24j+l] = D(j,l) − D(N(j,l),l)      for 0 ≤ j < 344, 0 ≤ l < 24
@@ -156,7 +160,7 @@ Flatten the **unmixed** fine mirror contacts X[e,i,j] into a sequence X* of leng
 (i + 8396n) mod 41472,  n = 0,1,2,3,4.
 ```
 
-Each closed contact adds one unit to the red phase index below.
+The red phase also receives three taps from the effective actuator bus. Flatten the commands in station order as C*[32k+n] = C[k,R[n]], n = 0..31. Add to J[i] the number of +1 entries of C* at addresses (i−d) mod 5504 for d = 0, 32, 96. Thus J[i] is an integer from 0 through 8.
 
 Eight readout plates carry the following (a,b) identifiers in this **index order**, d = 0 through 7.
 
@@ -241,29 +245,6 @@ No sample clips. The optics and readout in this simulation obey the specified eq
 
 ## Output
 
-Number tows 1 through 32 by their entry slots from left to right on the front. Write `/workspace/answer.json` as a single UTF-8 JSON object with exactly these sixteen keys.
+Write `/workspace/answer.json` as a regular UTF-8 file without a byte order mark, at most 65,536 bytes long. Submit a single JSON object with exactly one key, `primary`. Its value is an array of exactly 172 strings in order of increasing course k. Each string has 32 ASCII characters in order of **entry identity** from 1 through 32. For the primary sign U[k,a] use `+` for +1 and `-` for −1 at position a, counting from 1.
 
-* `ring` is the array of 32 integer entry identities in clockwise order R, with 1 first. The direction is significant.
-* `indexing` is the array of 172 integer offsets q in course order, starting with 0. Report absolute settings, not increments.
-* `actuators` is an array of 172 ASCII strings in course order. Each string has exactly 32 characters, one for each **entry identity** from 1 through 32. Use `+` for +1 and `-` for −1. Report commands C before mixing, not S or T.
-* `primary` gives U before the reversing switches. Use exactly the same dimensions, sign characters and **entry identity** order as `actuators`.
-* `exit` is an array of 32 integers. Element i gives the final slot of the tow that **entered** at slot i. Use each slot from 1 to 32 once.
-* `over` is a 32 by 32 array of nonnegative integers. Row i, column j counts the courses in which tow i passed over tow j in front convention. Index both axes by **entry identity**, starting at 1. The diagonal is zero.
-* `peak_deg` gives the 32 signed peaks B in degrees, in entry order.
-* `runout_deg` gives the 32 initial phases φ in degrees in [0, 360), in entry order.
-* `piston_deg` is an array of 27 matrices, each with 48 rows and 32 columns. Give the arguments of the forward transfer H in degrees in [0, 360). Order the 13 front sections from entrance to exit, then the 14 rear sections from entrance to exit. For each section, use the actual scanned face with feed down, including the rear in its original horizontal orientation. The first element is the zero frequency of the unshifted DFT. Increasing row index means increasing vertical frequency and increasing column index means increasing horizontal frequency. The forward DFT uses the negative exponential convention.
-
-* `sweep` is the 27-element array S of section numbers in write order.
-* `row_bus` and `col_bus` are the arrays A and B of 48 and 32 bus addresses in **physical** frequency order.
-* `origins` is the array of 27 pairs [u,v] of nonnegative address offsets in write order. Use 0 through 47 for u and 0 through 31 for v.
-* `trim` contains 27 grids of X in write order, **before** spreading, delays, origin shifts and wiring. Each grid is a list of 48 strings, each with 32 characters `+` or `-` in column order.
-* `panel` contains 27 detector permutation tables in **canonical section order**, with the actual scanned face oriented like `piston_deg`. For each section give only the upper left quadrant as 46 strings, each with 64 digits, including its perimeter. In row-major order the digit at a module gives the sequence of original channels found in the panel output R,G,B positions. Use 0,1,2,3,4,5 for RGB, RBG, GRB, GBR, BRG, BGR respectively. All three other quadrants repeat this table.
-* `relay` is a list of **six** rectangular arrays. In order, give common guide 1, common guide 2, green guide 1, green guide 2, blue guide 1, blue guide 2. For each pair give 46 × 64 and 45 × 63 integers respectively, as lists of rows, including the rails. At **input** tile (i,j) give the code 8d + 4f + r. Here d is the **output** tile index in that guide, using zero-based row-major order (row times grid width plus column). Set f to 1 for a left–right reflection and 0 otherwise. Set r to the number of counterclockwise quarter turns **after** the optional reflection, from 0 through 3. A rail tile has d equal to its own index and f = r = 0.
-
-For full credit, every guide tile code, sweep, harness, address, trim and panel entry, the ring, all distributor offsets, all 5,504 effective actuator signs and all 5,504 primary signs, the exit slots and all directed crossing counts must match exactly. Each peak error must be at most 0.045° and the root mean square error across all 32 peaks at most 0.017°. Each phase error must be at most 2° and the root mean square phase error at most 0.75°. Measure phase errors by the shortest distance around the circle.
-
-The piston reference is the set of continuous mirror settings before color encoding. Doubling the phase makes a common 180° shift of the whole matrix unobservable. For each matrix the grader independently chooses between your values as given and those same values plus 180° everywhere, taking the smaller circular RMS error. No independent per-mirror shifts are allowed. Require a maximum circular error of 0.40° per mirror, RMS at most 0.11° in every section and RMS at most 0.095° across all 41,472 mirrors.
-
-The reference peaks and runout phases are the continuous settings before blur or any spatial distortion. All tests must pass for reward 1. Otherwise the reward is 0.
-
-The file must be regular and at most 2 MiB. Use unique keys and integer literals in `ring`, `indexing`, `exit`, `over`, `sweep`, `row_bus`, `col_bus`, `origins` and `relay`. The three measurement arrays accept finite JSON numbers, including decimals. Booleans and nonstandard numeric constants are invalid.
+Reward is 1 if all 5,504 primary signs match exactly. Any wrong sign, missing file, malformed JSON, duplicate or extra key, or other format violation scores 0. Calibration estimates, switching states and braid diagnostics are intermediate quantities. Omit them from the answer.

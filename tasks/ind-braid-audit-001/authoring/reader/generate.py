@@ -13,7 +13,7 @@ SIDE = 36
 
 
 def example():
-    rng = Random(3417129)
+    rng = Random(7319521)
     return [rng.randrange(65536) for _ in range(344)]
 
 
@@ -49,16 +49,18 @@ def probe(j, m, sample, bus, guide):
 
 def probes(sample, bus):
     guide = bundles()
-    groups = [[[] for _ in range(14)] for _ in range(3)]
+    groups = [[[] for _ in range(m)] for m in (13, 14, 24, 5)]
     for j in range(344):
+        h, u = divmod(j, 172)
+        v, a = divmod(u, 13)
         for n, label in enumerate(
-            [j % 14, (j // 14) % 14, (j % 14 + (j // 14) % 14 + 5 * (j // 196)) % 14]
+            [a, v, (u + h * (1 + u // 24)) % 24, (2 * a + v + 2 * h) % 5]
         ):
             groups[n][label].append(j)
     main = [None] * 8256
     for n, group in enumerate(groups):
         for loop in group:
-            for k in range(n * 8, n * 8 + 8):
+            for k in range(n * 6, n * 6 + 6):
                 a = [probe(j, k, sample, bus, guide) for j in loop]
                 for u, j in enumerate(loop):
                     main[24 * j + k] = a[u] - a[(u + 1) % len(a)]
@@ -72,8 +74,14 @@ def mapping(plates, sample, bus):
     assert len(keys) == 8396
     tape = "".join("".join(x) for x in bus["trim"])
 
+    cable = "".join(
+        "".join(row[a - 1] for a in bus["ring"]) for row in bus["actuators"]
+    )
+
     def adjust(i):
-        return sum(tape[(i + 8396 * h) % 41472] == "+" for h in range(5))
+        return sum(cable[(i - h) % 5504] == "+" for h in (0, 32, 96)) + sum(
+            tape[(i + 8396 * h) % 41472] == "+" for h in range(5)
+        )
 
     return {
         keys[(i * 2821 + 103) % 8396]: (i % 4, m, adjust(i))

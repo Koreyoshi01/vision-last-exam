@@ -424,7 +424,9 @@ def main():
 
     optical.record(answer)
     optical.generate(directory, answer)
-    (ROOT / "tests" / "gt.json").write_text(json.dumps(answer) + "\n")
+    (ROOT / "tests" / "gt.json").write_text(
+        json.dumps({"primary": answer["primary"]}) + "\n"
+    )
     cloth = np.random.default_rng(np.random.SeedSequence(LOT_SEED).spawn(3)[2])
     camera = np.random.default_rng(np.random.SeedSequence(LOT_SEED).spawn(4)[3])
     scans = [(face, i * stride) for face, count, stride in SCANS for i in range(count)]
