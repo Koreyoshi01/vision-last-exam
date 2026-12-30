@@ -1,0 +1,19 @@
+The original natural-color Earth photographs and independent spacecraft
+metadata are courtesy of the NASA EPIC Team, DSCOVR EPIC.
+Image Use Policy — https://epic.gsfc.nasa.gov/about
+NASA EPIC permits reuse and reproduction, including commercial uses,
+and requests credit. In the test workspace the JPEG comments have been removed and the files
+renamed. The original compressed image data are unchanged. The separate 2015 NASA EPIC calibration JPEG under authoring/ has its telemetry comment stripped identically. This task
+has no affiliation with or endorsement by NASA or NOAA.
+API and metadata — https://epic.gsfc.nasa.gov/about/api
+NASA media usage — https://www.nasa.gov/nasa-brand-center/images-and-media/
+
+Made with Natural Earth. The 1:50m physical land polygons are public
+domain. coast.json is a sparse sample of exterior shoreline coordinates.
+Source — https://www.naturalearthdata.com/downloads/50m-physical-vectors/50m-land/
+Terms — https://www.naturalearthdata.com/about/terms-of-use/
+
+The sky catalog, sky and calibration exposures are original simulations (CC BY 4.0).
+They use the archived spacecraft directions as geometric inputs. They are
+not observations made by NASA or an actual DSCOVR navigation instrument.
+The source records, dates, attribution and reproduction steps are in authoring/.
