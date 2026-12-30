@@ -3,8 +3,8 @@ artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
 
 [task]
 name = "vle/trans-earth-fix-001"
-version = "0.10.0"
-description = "Recover the inertial-to-geographic offset, disk-center coordinates and range using full-disk Earth imagery and sparse interferometric measurements from two mixed channels with unregistered receiver locations."
+version = "0.15.0"
+description = "Recover the relative twist of two focal planes, disk-center coordinates and range from full-disk Earth imagery, laboratory interferograms, polarimetric micrographs and two optically mixed star fields."
 keywords = ["optical-navigation", "satellite-imaging", "spherical-registration", "trans"]
 
 [metadata]
@@ -17,9 +17,9 @@ source_id = "DSCOVR-EPIC-natural-quarterly-202309-202506-ne50m-interferometry"
 source_license = "NASA-EPIC-Image-Use-Policy + Natural-Earth-Public-Domain + Original-Synthetic-CC-BY-4.0"
 face_policy = "strict_zero_face"
 audio_removed = true
-image_count = 24
-image_resolution = "1080x1080, 960x480"
-reward_rule = "Binary 1 iff every fix is within 0.45 degrees great-circle angle, 0.25 percent range error and 0.40 degrees circular phase error, inclusive."
+image_count = 91
+image_resolution = "1080x1080, 960x480, 720x240, 248x234, 810x945"
+reward_rule = "Binary 1 iff every fix is within 0.45 degrees great-circle angle, 0.25 percent range error and 0.40 degrees circular relative twist error, inclusive."
 
 [agent]
 timeout_sec = 1500

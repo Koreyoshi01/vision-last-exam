@@ -1,304 +1,307 @@
 {
   "code_execution": true,
-  "input_sha256": "e3b3bfc76a9100f5ca2e86f470ba11ca91d80dd475d65e901a7c1c6623a57148",
+  "input_sha256": "9070a452ffc78fbbdf7a9d6020d4cae6e2ddcad53a0d13999e03f4011f5adb56",
   "model": "gpt-6.3-astra",
-  "network_isolation": "by instruction only",
+  "network_isolation": "agent instructed to use only the supplied sandbox-exec wrapper (deny network*) and to avoid browser and external tools; no host-wide firewall",
   "reasoning_effort": "high",
   "runs": {
-    "run-1": 1,
-    "run-2": 1,
-    "run-3": 1
+    "run-1": 0,
+    "run-2": 0,
+    "run-3": 0
   },
   "time_limit_seconds": 1500,
   "timer": "CLOCK_UPTIME_RAW, excludes host sleep",
   "verifier_sha256": {
     "evaluate.py": "27aa17f31f118002066b76c148860b69eabf3d67f3cdaacd4434a678c909ed5d",
-    "gt.json": "65aa9e9ab680ff238af70d06c04bbba0df034a1700010dbe489352c991496fd4",
+    "gt.json": "9532dd52035abd72817dcaf7df3043caadde6e583bad5cfcea30942a1aeb9fe9",
     "test.sh": "9c6d122d55f63ab7334c07b6b6ba1f6e92c49556c50cb10f864c0cdb8f423bf3"
   },
   "web_search": 0,
   "attempts": [
     {
       "run": 1,
-      "reward": 1,
-      "last_file_seconds": 404.312,
-      "answer_sha256": "1a255af859784b218a42effe74b76aa710d8fbc80e6f495f08d1ca3976fc50bd",
-      "observations": "The solver reported separating the channels, completing the matrices and finding the wiring from repeated frequency differences. Calibration and catalog triangles supplied the pointing directions. It combined the coastal latitude with 20% weight on stellar declination and followed the specified range estimator.",
+      "reward": 0,
+      "last_file_seconds": 198.254,
+      "scored_at_uptime_seconds": 1489.131,
+      "answer_sha256": "0e573481dea339741bed11dce30fd581748dd7fdab4073974ca561b5dc7d9970",
+      "observations": "Restored the Earth image guide and estimated direction and range from the coasts and bright arcs. Recovered the star catalog and reported relative event positions and optical calibration. Did not finish associating the detections with catalog stars. The submitted angles were zero placeholders.",
       "correct_by_component_and_complete": [
         8,
         8,
-        8,
-        8
+        0,
+        0
       ],
       "absolute_errors": {
         "view_01": {
-          "direction_deg": 0.08173788922840831,
-          "range_percent": 0.0927123292996889,
-          "phase_deg": 0.0727343609679,
+          "direction_deg": 0.037734307329686245,
+          "range_percent": 0.09271218810211435,
+          "phase_deg": 135.53480613863775,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_02": {
-          "direction_deg": 0.1008841817478106,
-          "range_percent": 0.014109672682196308,
-          "phase_deg": 0.09734423651637,
+          "direction_deg": 0.17398587729902587,
+          "range_percent": 0.01410941722770802,
+          "phase_deg": 169.7457514204765,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_03": {
-          "direction_deg": 0.18555052688600152,
-          "range_percent": 0.115593931395328,
-          "phase_deg": 0.0886329862041,
+          "direction_deg": 0.12781164450353405,
+          "range_percent": 0.11559379551565267,
+          "phase_deg": 73.55086397824306,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_04": {
-          "direction_deg": 0.2307725615788571,
-          "range_percent": 0.04716851512778825,
-          "phase_deg": 0.0720902353236,
+          "direction_deg": 0.1649388712016668,
+          "range_percent": 0.04716838118144093,
+          "phase_deg": 154.4989097428781,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_05": {
-          "direction_deg": 0.10010765197405791,
-          "range_percent": 0.11260325806307174,
-          "phase_deg": 0.05158191143905,
+          "direction_deg": 0.12555419526419792,
+          "range_percent": 0.11260302588374467,
+          "phase_deg": 38.723532957425945,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_06": {
-          "direction_deg": 0.08370697765737756,
-          "range_percent": 0.008817110416767627,
-          "phase_deg": 0.05906156979136,
+          "direction_deg": 0.04631870060820299,
+          "range_percent": 0.008817346276851074,
+          "phase_deg": 51.677912370054095,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_07": {
-          "direction_deg": 0.08838657401183934,
-          "range_percent": 0.043133649724747355,
-          "phase_deg": 0.06728495432066,
+          "direction_deg": 0.08081528968721678,
+          "range_percent": 0.04313370787008764,
+          "phase_deg": 68.7742630291972,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_08": {
-          "direction_deg": 0.07086967852874457,
-          "range_percent": 0.15913795600134115,
-          "phase_deg": 0.00048795362744,
+          "direction_deg": 0.030193799274177723,
+          "range_percent": 0.15913772573372234,
+          "phase_deg": 179.0786272603968,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         }
       }
     },
     {
       "run": 2,
-      "reward": 1,
-      "last_file_seconds": 458.74,
-      "answer_sha256": "3fe23c086b29712c7d5d610aa65607682268c1ecc1fcbeafba3fdd90a3fa0db7",
-      "observations": "The solver reported recovering the channels and the wiring by matrix factorization, then finding between 7 and 27 catalog matches per field by spherical triangles. It combined Earth contour and coastline fits with stellar declination, identified the dark limb as a source of uncertainty and used the prescribed range convention.",
+      "reward": 0,
+      "last_file_seconds": 1448.342,
+      "scored_at_uptime_seconds": 1480.371,
+      "answer_sha256": "89e46439b629bab9a04454b213a0932521bf95b53fbf51f7866058035ded7a3b",
+      "observations": "Estimated all eight Earth positions and ranges. Recovered 5,000 catalog directions and reported both optical relays and event positions before the circular scanner. Did not finish undoing the grating, deflections and focal-plane distortion for stellar registration. Submitted zero placeholders for the angles.",
       "correct_by_component_and_complete": [
         8,
         8,
-        8,
-        8
+        0,
+        0
       ],
       "absolute_errors": {
         "view_01": {
-          "direction_deg": 0.011464154848102455,
+          "direction_deg": 0.2671116764256489,
           "range_percent": 0.092711314021891,
-          "phase_deg": 0.0115676390321,
+          "phase_deg": 135.53480613863775,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_02": {
-          "direction_deg": 0.13068618836256662,
+          "direction_deg": 0.328353856392706,
           "range_percent": 0.013046105180650257,
-          "phase_deg": 0.13761523651637,
+          "phase_deg": 169.7457514204765,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_03": {
-          "direction_deg": 0.12041289486293295,
+          "direction_deg": 0.23535507710833412,
           "range_percent": 0.11503512623050852,
-          "phase_deg": 0.0099799862041,
+          "phase_deg": 73.55086397824306,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_04": {
-          "direction_deg": 0.2188453959108224,
+          "direction_deg": 0.3016167960222762,
           "range_percent": 0.046858330636418685,
-          "phase_deg": 0.0849532353236,
+          "phase_deg": 154.4989097428781,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_05": {
-          "direction_deg": 0.09855501637147945,
+          "direction_deg": 0.28737845504121085,
           "range_percent": 0.11308821618308888,
-          "phase_deg": 0.02561091143905,
+          "phase_deg": 38.723532957425945,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_06": {
-          "direction_deg": 0.008491776295924673,
+          "direction_deg": 0.17616783883923032,
           "range_percent": 0.00694953096602753,
-          "phase_deg": 0.00852156979136,
+          "phase_deg": 51.677912370054095,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_07": {
-          "direction_deg": 0.09666423394043955,
+          "direction_deg": 0.10226517421373618,
           "range_percent": 0.04294854726424567,
-          "phase_deg": 0.09469295432066,
+          "phase_deg": 68.7742630291972,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_08": {
-          "direction_deg": 0.10537330225665045,
+          "direction_deg": 0.3344249583716172,
           "range_percent": 0.1595487863286729,
-          "phase_deg": 0.05020295362744,
+          "phase_deg": 179.0786272603968,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         }
       }
     },
     {
       "run": 3,
-      "reward": 1,
-      "last_file_seconds": 462.689,
-      "answer_sha256": "0cdf6aaf7da076dab615dbf979b606487d993bb8252150c1b8fd7b7ce54ae6ea",
-      "observations": "The solver reported using low-rank completion and repeated spacings for the wiring. It checked the number of uncatalogued events in all 16 fields, used the coasts for geographic registration and reported less than 0.008 pixel difference in a second calculation of the bright-arc radii.",
+      "reward": 0,
+      "last_file_seconds": 332.314,
+      "scored_at_uptime_seconds": 1488.631,
+      "answer_sha256": "f7bf0c232027f9bd149e39323d32ab7143000783120128053179c97af8f63a9f",
+      "observations": "Recovered the Earth images and estimated positions and bright-arc ranges. Reported the star catalog, relays, shapers and eight scan settings. Could not identify the diffraction copies, remove the scan distortions and register the stars in time. The last submitted file retained all eight zero placeholders.",
       "correct_by_component_and_complete": [
         8,
         8,
-        8,
-        8
+        0,
+        0
       ],
       "absolute_errors": {
         "view_01": {
-          "direction_deg": 0.11267031789852347,
-          "range_percent": 0.092711314021891,
-          "phase_deg": 0.1027339609679,
+          "direction_deg": 0.11963786458804852,
+          "range_percent": 0.09271218810211435,
+          "phase_deg": 135.53480613863775,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_02": {
-          "direction_deg": 0.08668979385319413,
-          "range_percent": 0.013046105180650257,
-          "phase_deg": 0.08734393651637,
+          "direction_deg": 0.14870813336311262,
+          "range_percent": 0.01410941722770802,
+          "phase_deg": 169.7457514204765,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_03": {
-          "direction_deg": 0.18927861883824987,
-          "range_percent": 0.11503512623050852,
-          "phase_deg": 0.1136328862041,
+          "direction_deg": 0.18213031748189548,
+          "range_percent": 0.11559379551565267,
+          "phase_deg": 73.55086397824306,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_04": {
-          "direction_deg": 0.23171373047972607,
-          "range_percent": 0.046858330636418685,
-          "phase_deg": 0.0029100646764,
+          "direction_deg": 0.2562487601115393,
+          "range_percent": 0.04716838118144093,
+          "phase_deg": 154.4989097428781,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_05": {
-          "direction_deg": 0.1120235956773703,
-          "range_percent": 0.11308821618308888,
-          "phase_deg": 0.02341788856095,
+          "direction_deg": 0.0658559786032011,
+          "range_percent": 0.11260302588374467,
+          "phase_deg": 38.723532957425945,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_06": {
-          "direction_deg": 0.054691410011819874,
-          "range_percent": 0.00694953096602753,
-          "phase_deg": 0.04906196979136,
+          "direction_deg": 0.13263266288034695,
+          "range_percent": 0.008817346276851074,
+          "phase_deg": 51.677912370054095,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_07": {
-          "direction_deg": 0.09200372749834133,
-          "range_percent": 0.04294854726424567,
-          "phase_deg": 0.09228495432066,
+          "direction_deg": 0.1289757555967853,
+          "range_percent": 0.04313370787008764,
+          "phase_deg": 68.7742630291972,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         },
         "view_08": {
-          "direction_deg": 0.13218889986172203,
-          "range_percent": 0.1595487863286729,
-          "phase_deg": 0.00048795362744,
+          "direction_deg": 0.06927805646366551,
+          "range_percent": 0.15913772573372234,
+          "phase_deg": 179.0786272603968,
           "passed": [
             true,
             true,
-            true
+            false
           ]
         }
       }

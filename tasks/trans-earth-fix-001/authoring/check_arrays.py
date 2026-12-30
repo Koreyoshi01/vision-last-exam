@@ -1,51 +1,79 @@
-"""Check receiver ordering using images, then compare with the installation record."""
+"""Check the calibration and all individual recovered points against the instrument.
+
+This is an author-side diagnostic. The numerical inverse is run on public inputs
+before loading the installation record and camera orientations for comparison.
+"""
 
 import json
 import sys
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 
 ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "environment/assets"
 sys.path.insert(0, str(ROOT / "solution"))
-from events import blocks, complete, demix, layout
-from wiring import identify
+from events import groups
+from relay import recover
+
+
+def gap(x, y):
+    best = np.inf
+    for first in y:
+        delta = (x[:, None] - x[0] + first - y[None] + 540) % 1080 - 540
+        i, j = linear_sum_assignment(np.linalg.norm(delta, axis=-1))
+        best = min(best, np.max(np.abs(delta[i, j])))
+    return best
 
 
 def check():
-    root = ROOT / "environment/assets"
-    coords = np.array(json.loads((root / "array.json").read_text()))
-    found = layout(root)
-    assert np.array_equal(np.sort(found, axis=1), coords)
-    for grid in coords:
-        dist = abs(grid[:, None] - grid)
-        multiplicity = np.bincount(dist.ravel())[dist] // 2
-        np.fill_diagonal(multiplicity, 0)
-        rows = np.unique(np.sort(multiplicity), axis=0)
-        print("Distinct station signatures", len(rows))
-        assert len(rows) == 240
+    links = json.loads((ASSETS / "panel.json").read_text())
+    found = [recover(ASSETS, arm, np.array(rows)) for arm, rows in enumerate(links)]
+    measured = {
+        path.name: groups(path)
+        for path in sorted(ASSETS.glob("*.png"))
+        if path.name.startswith(("cal_", "sky_"))
+    }
 
-    # Cross-check under a new pair of receiver permutations. Apply the same
-    # change to all images and keep each 2 x 2 receiver block together.
-    rng = np.random.default_rng(683715)
-    p, q = (rng.permutation(240) for _ in range(2))
-    left, right = [], []
-    for path in sorted(root.glob("*.png")):
-        data = blocks(path)[p][:, q]
-        for field in demix(data):
-            fit = complete(field, path.name.startswith("cal_"))
-            a, s, b = np.linalg.svd(fit, full_matrices=False)
-            r = (s > 1).sum()
-            left.append(a[:, :r])
-            right.append(b[:r].T)
-    reordered = np.array([identify(left, coords[0]), identify(right, coords[1])])
-    assert np.array_equal(reordered, np.stack([found[0, p], found[1, q]]))
-    # Only now load the original wiring record.
-    from bench import array_layout
+    from bench import capture, sky
+    from relay_optics import relay_setup
 
-    actual = array_layout()
-    print("Recovered station locations", np.sum(found == actual), "of", actual.size)
-    assert np.array_equal(found, actual)
+    for i, (transfer, order) in enumerate(found):
+        h, wiring, _, schedule = relay_setup(i)
+        assert np.array_equal(wiring, links[i])
+        assert np.array_equal(
+            np.sort(schedule[order], axis=1), np.arange(8).reshape(4, 2)
+        )
+        ratio = np.linalg.solve(transfer, h)
+        diag = np.diag(ratio)
+        err = np.linalg.norm(ratio - np.diag(diag / abs(diag))) / np.sqrt(len(h))
+        print("Arm", i, "matched 4 complementary pairs, relative inverse error", err)
+        assert err < 0.001
+    vectors = json.loads((ROOT / "authoring/position.json").read_text())
+    rng = np.random.default_rng(5912378)
+    expected = {}
+    with TemporaryDirectory() as scratch:
+        base = Path(scratch)
+        setup = sky(base)
+        for i, v in enumerate(vectors, 1):
+            capture(setup, v, base / f"sky_{i:02d}.png", rng, record=expected)
+    assert len(measured) == 16 and set(measured) == set(expected)
+    count, worst = 0, 0.0
+    for name, points in measured.items():
+        record = expected[name]
+        candidates = []
+        for match in (record, record[::-1]):
+            if all(len(x) == len(y) for x, y in zip(points, match)):
+                candidates.append(max(gap(x, y) for x, y in zip(points, match)))
+        assert sum(d < 0.001 for d in candidates) == 1
+        count += sum(len(x) for x in points)
+        worst = max(worst, min(candidates))
+        print(name, "maximum coordinate difference", min(candidates))
+    print(
+        "Recovered", count, "events in", 2 * len(measured), "groups, worst", worst, "px"
+    )
 
 
 if __name__ == "__main__":

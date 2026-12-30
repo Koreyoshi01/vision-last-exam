@@ -10,6 +10,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "solution"), str(ROOT / "tests")]
+import earth_decode
 import evaluate
 import navigate
 
@@ -24,8 +25,19 @@ def no_photos():
         np.array(json.loads((ASSETS / (name + ".json")).read_text()))
         for name in ("coast", "sky", "pilot")
     ]
+    from survey import catalog
+
+    assert stars.shape == (6, 5000)
+    stars = catalog(ASSETS / "sky.json")
     layout = np.array(json.loads((ASSETS / "array.json").read_text()))
-    assert layout.shape == (2, 240) and all(len(set(x)) == 240 for x in layout)
+    panels = np.array(json.loads((ASSETS / "panel.json").read_text()))
+    for maps in panels:
+        for pairing in maps:
+            assert np.all(pairing != np.arange(240))
+            assert np.all(pairing[pairing] == np.arange(240))
+    assert layout.shape == (2, 240, 2) and all(
+        len(np.unique(x, axis=0)) == 240 for x in layout
+    )
     assert (len(coast), len(stars), len(pilots)) == (3997, 5000, 18)
     assert np.max(abs(np.linalg.norm(stars, axis=1) - 1)) < 2e-12
     assert np.linalg.norm(pilots, axis=1).max() < np.tan(np.deg2rad(7))
@@ -61,7 +73,7 @@ def check():
             sum(evaluate.angle(got[k], gt[k]) <= 0.45 for k in gt),
         )
         assert not evaluate.grade(path, gt)
-    # Without image bytes the four shared JSON files and indexed names
+    # Without image bytes the five shared JSON files and indexed names
     # are unchanged under every permutation of the eight exposure triplets.
     print(
         "Minimum separation between labeled directions",
@@ -72,7 +84,7 @@ def check():
         min((abs(v["lat_deg"]), k) for k, v in gt.items()),
     )
     for p in [ROOT / "authoring/calibration.jpg"] + [ASSETS / (k + ".jpg") for k in gt]:
-        level = cv2.imread(str(p)).astype(np.float32).mean(axis=2)
+        level = earth_decode.image(p).astype(np.float32).mean(axis=2)
         y, x = np.where(level > 10)
         r0 = np.sqrt(len(x) / np.pi)
         radii = [

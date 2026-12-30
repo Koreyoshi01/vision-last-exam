@@ -1,74 +1,66 @@
-"""Recover the two independent receiver channels of a crossed interferometer."""
+"""Separate two independent groups of events after six-port mixing."""
 
 import numpy as np
+from scipy.sparse.linalg import LinearOperator, eigsh
 
 
-def _adj(z):
-    """Adjugates act as inverses up to scale even near a visibility null."""
-    out = z[..., ::-1, ::-1].swapaxes(-1, -2).copy()
-    out[..., 0, 1] *= -1
-    out[..., 1, 0] *= -1
-    return out
+def maps(left, right, count):
+    """Find block maps G with left T = G right, allowing unknown event basis T."""
+    n, k, r = left.shape
+    # Change to orthonormal coordinates both globally and locally.
+    p, R = np.linalg.qr(left.reshape(-1, r))
+    q = np.linalg.qr(right.transpose(0, 2, 1))[0].transpose(0, 2, 1)
+    h = q.conj().transpose(0, 2, 1)
 
+    # The squared length projected into col(p) is a Hermitian form on the
+    # block entries of G. Perfect matches are the top eigenspace at one.
+    def action(v):
+        d = v.reshape(n, k, k)
+        c = (d @ q).reshape(-1, r)
+        e = p @ (p.conj().T @ c)
+        return (e.reshape(n, k, r) @ h).ravel()
 
-def _first_basis(data):
-    # T_ij = M_ij adj(M_kj) eliminates the right receiver at j.
-    # Its product with adj(T_il) eliminates the left receiver at k.
-    # Each product is diagonal in the common basis of receiver i.
-    pair = data @ _adj(np.roll(data, 1, axis=0))
-    loops = pair @ _adj(np.roll(pair, 1, axis=1))
-    # Subtract the isotropic part. Each remaining matrix must lie on
-    # the same complex line. Fit it jointly over the other arm.
-    isotropic = (loops[..., 0, 0] + loops[..., 1, 1]) * 0.5
-    loops[..., 0, 0] -= isotropic
-    loops[..., 1, 1] -= isotropic
-    samples = loops.reshape(*loops.shape[:2], 4)
-    gram = samples.swapaxes(1, 2) @ samples.conj()
-    lines = np.linalg.eigh(gram)[1][:, :, -1]
-    basis = np.linalg.eig(lines.reshape(-1, 2, 2))[1]
-    # Match the order to receiver zero. Its first unmixed row and a
-    # corresponding row of i must be parallel at every shared j.
-    reg = np.linalg.inv(basis)[:, None] @ data
-    ref = reg[0, :, 0, :]
-    cross = reg[..., 0] * ref[None, :, None, 1] - reg[..., 1] * ref[None, :, None, 0]
-    loss = np.linalg.norm(cross, axis=1)
-    flip = loss[:, 0] > loss[:, 1]
-    basis[flip] = basis[flip, :, ::-1]
-    return basis
-
-
-def _fit(applied):
-    # After inverting one arm, the vectors for each receiver of the
-    # opposite arm are scalar multiples of a single column, per head.
-    z = applied.transpose(1, 2, 3, 0)
-    vectors = np.linalg.eigh(z @ z.conj().swapaxes(-1, -2))[1][..., -1]
-    return vectors.swapaxes(-1, -2).conj()
-
-
-def separate(data, maps=False):
-    """Return unmixed complex blocks with a common ordering of the heads."""
-    left = _first_basis(data)
-    dual = data.conj().transpose(1, 0, 3, 2)
-    for _ in range(2):
-        right = _fit(np.linalg.inv(left)[:, None] @ data)
-        left = _fit(np.linalg.inv(right)[:, None] @ dual)
-    blocks = (
-        np.linalg.inv(left)[:, None]
-        @ data
-        @ np.linalg.inv(right).conj().swapaxes(-1, -2)[None]
+    m = n * k * k
+    op = LinearOperator((m, m), matvec=action, dtype=complex)
+    rng = np.random.default_rng(480)
+    values, bases = eigsh(
+        op,
+        k=count + 1,
+        which="LA",
+        tol=1e-9,
+        v0=rng.normal(size=m) + 1j * rng.normal(size=m),
     )
-    return (blocks, left, right) if maps else blocks
+    ids = values.argsort()[::-1]
+    if 1 - values[ids[count - 1]] > 1.0e-3 * (1 - values[ids[count]]):
+        raise ValueError(("Separation of the block intertwiner failed", values))
+    lifted = (bases[:, ids[:count]].T.reshape(-1, n, k, k) @ q).reshape(count, -1, r)
+    return np.linalg.solve(R, p.conj().T @ lifted)
 
 
-def demix(data, maps=False):
-    """Extract two visibilities up to per-station gains and a global swap.
+def split(x, y):
+    # Each triplet contains three readouts from each head. Self-maps
+    # include an independent scalar on each of these two signal spaces.
+    r = x.shape[1]
+    a = x.reshape(-1, 6, r)
+    choices = maps(a, a, 2)
+    z = max(choices, key=lambda q: np.linalg.norm(q - np.trace(q) / r * np.eye(r)))
+    val, base = np.linalg.eig(z)
+    other = np.linalg.inv(base).T
+    side = abs(val - val[0]) < 0.5 * max(abs(val - val[0]))
+    assert min(side.sum(), (~side).sum()) >= 12
 
-    With maps=True, also return the two station maps, normalized to
-    unit column norms. A measured block is approximately the left map
-    times the diagonal visibility block times the right map's adjoint.
-    """
-    blocks, left, right = separate(data, maps=True)
-    fields = [blocks[..., 0, 0], blocks[..., 1, 1]]
-    if maps:
-        return fields, left, right
-    return tuple(fields)
+    def shorten(matrix):
+        _u, s, v = np.linalg.svd(
+            matrix.reshape(-1, 6, matrix.shape[1]), full_matrices=False
+        )
+        assert (s[:, 3] / s[:, 2]).max() < 0.02
+        return s[:, :3, None] * v[:, :3, :]
+
+    for sel in [side, ~side]:
+        a = x @ base[:, sel]
+        b = y @ other[:, sel]
+        # Restore balanced SVD factors before shortening the two ports.
+        p, t = np.linalg.qr(a)
+        q, h = np.linalg.qr(b)
+        u, s, v = np.linalg.svd(t @ h.T)
+        yield shorten((p @ u) * np.sqrt(s)), shorten((q @ v.T) * np.sqrt(s))
