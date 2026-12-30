@@ -1,0 +1,38 @@
+schema_version = "1.4"
+artifacts = [{ source = "/workspace/answer.json", destination = "answer.json" }]
+
+[task]
+name = "vle/phys-layer-transmission-001"
+version = "0.8.0"
+description = "Recover 8192 coating decisions by calibrating an optomechanical delay controller from polarimetric harness scans, then inverting polarization-dependent multipass ray routing, three-direction shear measurements and sparse multiplexed diffraction with uncalibrated phase banks."
+keywords = ["vle", "vision", "phys", "tomography", "diffraction", "inverse-optics"]
+
+[metadata]
+benchmark = "Vision's Last Exam (VLE)"
+domain = "D01 Physical Sciences"
+capability = "III. Super-Decoding"
+modality = "multi_image"
+source_platform = "Original controlled simulation"
+source_id = "Fiber-coupled coded pupil inspection, authoring/generate.py and authoring/cable.py"
+source_license = "Original-Synthetic-CC-BY-4.0"
+face_policy = "strict_zero_face"
+audio_removed = true
+image_count = 181
+image_resolution = "664x664 and 1656x1656"
+reward_rule = "All 8192 binary coating cells must match the fabrication record exactly in the specified order."
+
+[agent]
+timeout_sec = 1500
+
+[environment]
+build_timeout_sec = 600
+cpus = 4
+memory_mb = 8192
+storage_mb = 10240
+workdir = "/workspace"
+network_mode = "public"
+
+[verifier]
+timeout_sec = 120
+environment_mode = "shared"
+user = "root"
