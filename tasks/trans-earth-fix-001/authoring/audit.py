@@ -19,7 +19,7 @@ anchor = ROOT / "authoring/calibration.jpg"
 assert hashlib.sha256(anchor.read_bytes()).hexdigest() == "6a6c1a9221400337c5c3d143100279d2b876f77d5b17ae71d5583ae6b22cbb7a"
 _, area, _, arc = navigate.evidence(anchor)
 assert round(area,1) == round(arc,1) == 435.
-print("Calibration radii",area,arc)
+print("Historical diagnostic radii",area,arc)
 ASSETS = ROOT / "environment/assets"
 truth = evaluate.read(ROOT / "tests/gt.json")
 earth, shores = navigate.atlas(ASSETS / "coast.json")
@@ -39,7 +39,7 @@ for key, target in truth.items():
     a, b = np.deg2rad(start)
     cos_sep = np.sin(a)*np.sin(lat) + np.cos(a)*np.cos(lat)*np.cos(lon-b)
     far = scores[cos_sep < np.cos(np.deg2rad(10))].max()
-    distance = 435.0 * 1453261 / data[3]
+    distance = 632246036 / data[3]
     p, q = navigate.refine(start, shores, *data[:3])
     grid[key] = dict(lat_deg=float(start[0]), lon_deg=float(start[1]), range_km=distance)
     unfiltered[key] = dict(lat_deg=float(simple[0]), lon_deg=float(simple[1]), range_km=distance)
@@ -55,7 +55,7 @@ for key, target in truth.items():
     print(f"{key}  {scores.max():.4f}  {far:.4f}  {err:10.4f}  {pct:10.4f}")
 
 assert set(p.name for p in ASSETS.iterdir()) == ({k+".jpg" for k in truth}
-    | {f"sky_{k[-2:]}.png" for k in truth} | {f"cal_{k[-2:]}.png" for k in truth} | {"coast.json", "sky.json", "pilot.json", "kernel.png"})
+    | {f"sky_{k[-2:]}.png" for k in truth} | {f"cal_{k[-2:]}.png" for k in truth} | {"coast.json", "sky.json", "pilot.json", "array.json"})
 print("Max phase error", max(phase_errors))
 with TemporaryDirectory() as tmp:
     path = Path(tmp) / "answer.json"

@@ -1,0 +1,14 @@
+{
+  "study": "trans-earth-fix-001 range recalibration",
+  "recorded_utc": "2026-12-30T02:51:00Z",
+  "source": "https://epic.gsfc.nasa.gov",
+  "archive": "natural",
+  "scale_years": [2021],
+  "tolerance_years": [2022, 2023],
+  "holdout_years": [2024, 2025],
+  "sample": "One image every month, nearest noon UTC on the fifth. If the daily listing is empty, use the first nonempty listing from the sixth through the fourteenth in order. Break ties by ascending image name. Record empty days. No substitutions for bad fits or unavailable files.",
+  "limb": "As in the original solution/navigate.py at commit b02cb0f. Mean RGB strictly above 60 on the brighter arc, 1440 bearings, 0.25 px increments, 0.85 smoothed quantile for 20 iterations.",
+  "scale": "K = median of (arc radius in pixels * telemetry range in km), rounded to nearest km pixel, ties to even.",
+  "budget": "For each tolerance case let R be its fitted radius and D its telemetry range. Predict K/R. Use max(abs(K/(R*D)-1)) + 0.25/min(R), rounded upwards to multiples of 0.0005. The second term is a spare radial sampling step. All extrema refer to the tolerance cohort only.",
+  "validation": "Lock the rounded K and tolerance before measuring holdout radii. Report all dates including any miss, without retries on different images."
+}

@@ -1,30 +1,32 @@
-# Frontier model self-evaluation
+# Frontier self-evaluation
 
-GPT-6.3 Astra High passed **0/3** independent attempts with local code execution. Network access and external data were prohibited by instruction (web_search = 0), without OS-level network isolation. Each solver used the public instruction and workspace in a fresh context. No scoring feedback was given during the attempt. These are three observations on one fixed instance. Each submitted file was scored again with the included verifier.
+GPT-6.3 Astra High passed **3/3** fresh blind attempts on version 0.10.0. Each run used an independent context, the public instruction and a fresh workspace copy. Local Python and compiled code were allowed. Network access, web search, external data, other runs and scoring feedback were prohibited by instruction (`web_search = 0`). The local host had no OS-level network isolation. Each run had 1,500 seconds of host uptime, excluding system sleep. A separate process kept the last observed answer within budget. The included verifier scored these files and the scores were replayed. These are three observations on one instance outside Harbor.
 
-Each run passed direction and rotation on 8/8 views but range on 0/8. The maximum range errors were 0.5914%, 0.4432% and 0.4984%. The historical runs did not log duration. The configuration specifies 7,200 seconds.
+The input digest is `e3b3bfc76a9100f5ca2e86f470ba11ca91d80dd475d65e901a7c1c6623a57148`. Hash the instruction first and then the workspace files by ascending filename. For each file feed the relative UTF-8 name, one zero byte and the raw 32-byte SHA-256 digest into a running SHA-256. Names begin with `workspace/` except `instruction.md`. See [the machine-readable results](self_eval_details.json).
 
-## Per-view results
+| Run | Last file (s) | Direction | Range | Phase | Complete fixes | Reward |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 404.3 | 8/8 | 8/8 | 8/8 | 8/8 | 1 |
+| 2 | 458.7 | 8/8 | 8/8 | 8/8 | 8/8 | 1 |
+| 3 | 462.7 | 8/8 | 8/8 | 8/8 | 8/8 | 1 |
 
-Every trial got 8/8 directions, 0/8 ranges and 8/8 rotations within tolerance, for 16/24 component checks and 0/8 complete views. Each cell gives absolute direction error in degrees, relative range error in percent and absolute circular rotation error in degrees, in that order. Limits are 0.45°, 0.25% and 0.40°. The table is rounded for display.
+Each cell gives absolute direction error in degrees, relative range error in percent and absolute circular phase error in degrees. The inclusive limits are 0.45°, 0.25% and 0.40°. Values are rounded for display.
 
-| View | Trial 1 | Trial 2 | Trial 3 |
+| View | Run 1 | Run 2 | Run 3 |
 | --- | ---: | ---: | ---: |
-| view_01 | 0.10136 / 0.59138 / 0.08692 | 0.09878 / 0.44317 / 0.10228 | 0.10648 / 0.49545 / 0.10632 |
-| view_02 | 0.09311 / 0.56499 / 0.08281 | 0.12934 / 0.42217 / 0.12821 | 0.13293 / 0.48204 / 0.13586 |
-| view_03 | 0.24893 / 0.56727 / 0.10337 | 0.20398 / 0.44154 / 0.13289 | 0.17302 / 0.49165 / 0.10496 |
-| view_04 | 0.32505 / 0.55783 / 0.04596 | 0.23846 / 0.43686 / 0.03952 | 0.21136 / 0.49845 / 0.08450 |
-| view_05 | 0.08174 / 0.57347 / 0.05220 | 0.11493 / 0.41751 / 0.07199 | 0.13481 / 0.49445 / 0.09799 |
-| view_06 | 0.13034 / 0.58341 / 0.05325 | 0.09761 / 0.41784 / 0.06673 | 0.09030 / 0.48893 / 0.06662 |
-| view_07 | 0.13649 / 0.53808 / 0.07329 | 0.08962 / 0.40958 / 0.07658 | 0.07112 / 0.48806 / 0.05919 |
-| view_08 | 0.07652 / 0.57211 / 0.00241 | 0.08981 / 0.41880 / 0.01575 | 0.09776 / 0.48649 / 0.02024 |
+| view_01 | 0.08174 / 0.09271 / 0.07273 | 0.01146 / 0.09271 / 0.01157 | 0.11267 / 0.09271 / 0.10273 |
+| view_02 | 0.10088 / 0.01411 / 0.09734 | 0.13069 / 0.01305 / 0.13762 | 0.08669 / 0.01305 / 0.08734 |
+| view_03 | 0.18555 / 0.11559 / 0.08863 | 0.12041 / 0.11504 / 0.00998 | 0.18928 / 0.11504 / 0.11363 |
+| view_04 | 0.23077 / 0.04717 / 0.07209 | 0.21885 / 0.04686 / 0.08495 | 0.23171 / 0.04686 / 0.00291 |
+| view_05 | 0.10011 / 0.11260 / 0.05158 | 0.09856 / 0.11309 / 0.02561 | 0.11202 / 0.11309 / 0.02342 |
+| view_06 | 0.08371 / 0.00882 / 0.05906 | 0.00849 / 0.00695 / 0.00852 | 0.05469 / 0.00695 / 0.04906 |
+| view_07 | 0.08839 / 0.04313 / 0.06728 | 0.09666 / 0.04295 / 0.09469 | 0.09200 / 0.04295 / 0.09228 |
+| view_08 | 0.07087 / 0.15914 / 0.00049 | 0.10537 / 0.15955 / 0.05020 | 0.13219 / 0.15955 / 0.00049 |
 
-[Unrounded errors](self_eval_details.json) use the same order. The range limit corresponds to roughly one pixel of Earth radius. The submitted ranges failed systematically across the set. The tolerance study in [the author notes](README.md) includes all observations and previous, more permissive versions. The threshold was selected in development with earlier errors available.
+## What happened
 
-The prompt-only prior predicted a zero center and phase with 1,500,000 km range. A separate no-image prior assigned successive coast coordinates, estimated phase from successive sky catalog entries and varied distance by the successive pilot offsets. Both returned 0. The global auxiliary data lack a visible registration to each specific exposure.
+1. The solver reported separating the channels, completing the matrices and finding the wiring from repeated frequency differences. Calibration and catalog triangles supplied the pointing directions. It combined the coastal latitude with 20% weight on stellar declination and followed the specified range estimator.
+2. The solver reported recovering the channels and the wiring by matrix factorization, then finding between 7 and 27 catalog matches per field by spherical triangles. It combined Earth contour and coastline fits with stellar declination, identified the dark limb as a source of uncertainty and used the prescribed range convention.
+3. The solver reported using low-rank completion and repeated spacings for the wiring. It checked the number of uncatalogued events in all 16 fields, used the coasts for geographic registration and reported less than 0.008 pixel difference in a second calculation of the bright-arc radii.
 
-## Public input fingerprint
-
-SHA-256 over the instruction and sorted workspace filenames, with each path followed by a zero byte and its raw 32-byte SHA-256 file digest. The instruction is first, with name `instruction.md`. The media names start with `workspace/`.
-
-`9acbb302c629eeedfa39a90dc7c3b8db8ed4e1d60144962d8268bb165986d8d7`
+The reference scores 1 on all eight fixes, with the bright-arc rule fixed on separate photographs. A control using the order of the shared catalogs without images scores 0. See [the range study](RANGE_STUDY.md) and [the detector checks](TRACKER.md).

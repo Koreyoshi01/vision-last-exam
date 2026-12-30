@@ -28,11 +28,11 @@ if __name__ == "__main__":
     gt = json.loads((ROOT/"tests/gt.json").read_text())
     cal = estimates(ROOT/"authoring/calibration.jpg")
     radii = np.array([estimates(ROOT/"environment/assets"/(k+".jpg")) for k in gt])
-    prediction = 435.0 * 1453261 / radii
+    prediction = 632246036 / radii
     measured = np.array([s["range_km"] for s in gt.values()])[:,None]
     errors = 100*np.abs(prediction/measured-1)
     for (t,q),r,worst in zip(SETTINGS,cal,errors.max(0)):
         print(f"cut={t} quantile={q:.2f} anchor={r:.4f} max_range_error={worst:.6f}%")
     print("settings passing all 8",int((errors.max(0)<=.25).sum()),"of",len(SETTINGS))
     assert np.max(np.abs(cal-435))<=1.0
-    assert np.max(errors)<=.25
+    assert np.max(errors[:, SETTINGS.index((60, .85))]) <= .25

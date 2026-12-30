@@ -49,7 +49,7 @@ def evidence(path):
     seed = (x.mean(), y.mean())
     center, _ = limb_fit(level, seed, radius, 10)
     # Locate a stable part of the brighter arc for measuring range.
-    # This estimator yields 435.00 pixels on the independent calibration shot.
+    # The effective scale was fitted on 12 separate full-disk exposures.
     _, scale = limb_fit(level, seed, radius, 60)
     # Water scatters blue. Soil and vegetation are relatively warm. Downweight
     # white clouds rather than interpreting every sharp edge as a shoreline.
@@ -128,7 +128,7 @@ def main(root):
         data = evidence(path)
         first = coarse(grid, *data[:3])
         lat, lon = refine(first, points, *data[:3])
-        distance = 435.0 * 1453261 / data[3]
+        distance = 632246036 / data[3]
         image = root / f"sky_{path.stem[-2:]}.png"
         answer[path.stem] = dict(lat_deg=float(lat), lon_deg=float((lon+180) % 360-180),
                                  range_km=float(distance), phase_deg=tracker.phase(catalog, image, lat, lon))

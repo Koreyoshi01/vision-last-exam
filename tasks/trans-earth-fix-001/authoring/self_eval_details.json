@@ -1,1 +1,307 @@
-{"run-1":{"view_01":[0.1013571654003489,0.5913840092194214,0.08691536096790742],"view_02":[0.09311330636341164,0.5649859745388465,0.08280823651637093],"view_03":[0.2489330545206087,0.5672749480726594,0.10336998620408622],"view_04":[0.3250480067693829,0.5578341355962421,0.04596123532360252],"view_05":[0.08174021850965779,0.5734739867925682,0.05220091143905847],"view_06":[0.13034086388827873,0.5834109440838268,0.05324956979137596],"view_07":[0.13649420115934444,0.5380797655655901,0.07329195432066626],"view_08":[0.07651586274251822,0.5721067036351509,0.002410953627446588]},"run-2":{"view_01":[0.09877797485670217,0.4431702599636144,0.10227536096789436],"view_02":[0.12933552263978315,0.42216965514780785,0.1282082365163717],"view_03":[0.20398086313204253,0.44153936989882914,0.1328899862040771],"view_04":[0.23846354104621242,0.4368552046524299,0.03952123532360474],"view_05":[0.11492582493967973,0.4175126833657221,0.07199091143905889],"view_06":[0.09761405568296691,0.4178417516729638,0.0667295697913346],"view_07":[0.08962275256316304,0.40957856353499844,0.07658195432065895],"view_08":[0.08980881259262878,0.41880110210606775,0.015749046372548037]},"run-3":{"view_01":[0.10648096476109699,0.49544698101353163,0.10631736096789268],"view_02":[0.13293011852794986,0.48204266386207595,0.13585823651635565],"view_03":[0.17301739402096944,0.4916450001789963,0.10496298620410016],"view_04":[0.21136496495433052,0.49844937499938724,0.08449923532356252],"view_05":[0.13480696418535426,0.49445433259045335,0.09799091143906935],"view_06":[0.0903005748225187,0.48892736015602334,0.0666155697913382],"view_07":[0.07111962877618785,0.48806185173347444,0.05918695432063714],"view_08":[0.09776045421397916,0.4864932029614718,0.020244046372567936]}}
+{
+  "code_execution": true,
+  "input_sha256": "e3b3bfc76a9100f5ca2e86f470ba11ca91d80dd475d65e901a7c1c6623a57148",
+  "model": "gpt-6.3-astra",
+  "network_isolation": "by instruction only",
+  "reasoning_effort": "high",
+  "runs": {
+    "run-1": 1,
+    "run-2": 1,
+    "run-3": 1
+  },
+  "time_limit_seconds": 1500,
+  "timer": "CLOCK_UPTIME_RAW, excludes host sleep",
+  "verifier_sha256": {
+    "evaluate.py": "27aa17f31f118002066b76c148860b69eabf3d67f3cdaacd4434a678c909ed5d",
+    "gt.json": "65aa9e9ab680ff238af70d06c04bbba0df034a1700010dbe489352c991496fd4",
+    "test.sh": "9c6d122d55f63ab7334c07b6b6ba1f6e92c49556c50cb10f864c0cdb8f423bf3"
+  },
+  "web_search": 0,
+  "attempts": [
+    {
+      "run": 1,
+      "reward": 1,
+      "last_file_seconds": 404.312,
+      "answer_sha256": "1a255af859784b218a42effe74b76aa710d8fbc80e6f495f08d1ca3976fc50bd",
+      "observations": "The solver reported separating the channels, completing the matrices and finding the wiring from repeated frequency differences. Calibration and catalog triangles supplied the pointing directions. It combined the coastal latitude with 20% weight on stellar declination and followed the specified range estimator.",
+      "correct_by_component_and_complete": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "absolute_errors": {
+        "view_01": {
+          "direction_deg": 0.08173788922840831,
+          "range_percent": 0.0927123292996889,
+          "phase_deg": 0.0727343609679,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_02": {
+          "direction_deg": 0.1008841817478106,
+          "range_percent": 0.014109672682196308,
+          "phase_deg": 0.09734423651637,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_03": {
+          "direction_deg": 0.18555052688600152,
+          "range_percent": 0.115593931395328,
+          "phase_deg": 0.0886329862041,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_04": {
+          "direction_deg": 0.2307725615788571,
+          "range_percent": 0.04716851512778825,
+          "phase_deg": 0.0720902353236,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_05": {
+          "direction_deg": 0.10010765197405791,
+          "range_percent": 0.11260325806307174,
+          "phase_deg": 0.05158191143905,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_06": {
+          "direction_deg": 0.08370697765737756,
+          "range_percent": 0.008817110416767627,
+          "phase_deg": 0.05906156979136,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_07": {
+          "direction_deg": 0.08838657401183934,
+          "range_percent": 0.043133649724747355,
+          "phase_deg": 0.06728495432066,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_08": {
+          "direction_deg": 0.07086967852874457,
+          "range_percent": 0.15913795600134115,
+          "phase_deg": 0.00048795362744,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "run": 2,
+      "reward": 1,
+      "last_file_seconds": 458.74,
+      "answer_sha256": "3fe23c086b29712c7d5d610aa65607682268c1ecc1fcbeafba3fdd90a3fa0db7",
+      "observations": "The solver reported recovering the channels and the wiring by matrix factorization, then finding between 7 and 27 catalog matches per field by spherical triangles. It combined Earth contour and coastline fits with stellar declination, identified the dark limb as a source of uncertainty and used the prescribed range convention.",
+      "correct_by_component_and_complete": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "absolute_errors": {
+        "view_01": {
+          "direction_deg": 0.011464154848102455,
+          "range_percent": 0.092711314021891,
+          "phase_deg": 0.0115676390321,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_02": {
+          "direction_deg": 0.13068618836256662,
+          "range_percent": 0.013046105180650257,
+          "phase_deg": 0.13761523651637,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_03": {
+          "direction_deg": 0.12041289486293295,
+          "range_percent": 0.11503512623050852,
+          "phase_deg": 0.0099799862041,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_04": {
+          "direction_deg": 0.2188453959108224,
+          "range_percent": 0.046858330636418685,
+          "phase_deg": 0.0849532353236,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_05": {
+          "direction_deg": 0.09855501637147945,
+          "range_percent": 0.11308821618308888,
+          "phase_deg": 0.02561091143905,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_06": {
+          "direction_deg": 0.008491776295924673,
+          "range_percent": 0.00694953096602753,
+          "phase_deg": 0.00852156979136,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_07": {
+          "direction_deg": 0.09666423394043955,
+          "range_percent": 0.04294854726424567,
+          "phase_deg": 0.09469295432066,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_08": {
+          "direction_deg": 0.10537330225665045,
+          "range_percent": 0.1595487863286729,
+          "phase_deg": 0.05020295362744,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    },
+    {
+      "run": 3,
+      "reward": 1,
+      "last_file_seconds": 462.689,
+      "answer_sha256": "0cdf6aaf7da076dab615dbf979b606487d993bb8252150c1b8fd7b7ce54ae6ea",
+      "observations": "The solver reported using low-rank completion and repeated spacings for the wiring. It checked the number of uncatalogued events in all 16 fields, used the coasts for geographic registration and reported less than 0.008 pixel difference in a second calculation of the bright-arc radii.",
+      "correct_by_component_and_complete": [
+        8,
+        8,
+        8,
+        8
+      ],
+      "absolute_errors": {
+        "view_01": {
+          "direction_deg": 0.11267031789852347,
+          "range_percent": 0.092711314021891,
+          "phase_deg": 0.1027339609679,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_02": {
+          "direction_deg": 0.08668979385319413,
+          "range_percent": 0.013046105180650257,
+          "phase_deg": 0.08734393651637,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_03": {
+          "direction_deg": 0.18927861883824987,
+          "range_percent": 0.11503512623050852,
+          "phase_deg": 0.1136328862041,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_04": {
+          "direction_deg": 0.23171373047972607,
+          "range_percent": 0.046858330636418685,
+          "phase_deg": 0.0029100646764,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_05": {
+          "direction_deg": 0.1120235956773703,
+          "range_percent": 0.11308821618308888,
+          "phase_deg": 0.02341788856095,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_06": {
+          "direction_deg": 0.054691410011819874,
+          "range_percent": 0.00694953096602753,
+          "phase_deg": 0.04906196979136,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_07": {
+          "direction_deg": 0.09200372749834133,
+          "range_percent": 0.04294854726424567,
+          "phase_deg": 0.09228495432066,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        },
+        "view_08": {
+          "direction_deg": 0.13218889986172203,
+          "range_percent": 0.1595487863286729,
+          "phase_deg": 0.00048795362744,
+          "passed": [
+            true,
+            true,
+            true
+          ]
+        }
+      }
+    }
+  ]
+}
